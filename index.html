@@ -612,7 +612,7 @@
     fetch(viewEndpoint, { method: "POST" })
       .then((r) => r.json())
       .then((data) => {
-        document.getElementById("view-count").textContent = data.views;
+        document.getElementById("view-count").textContent = Number(data.views).toLocaleString();
       })
       .catch(() => {});
   </script>
