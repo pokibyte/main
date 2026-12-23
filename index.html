@@ -290,7 +290,6 @@
       <div id="discord-card-small"> </div>
       <div class="bio-box">
         <div class="views-counter">
-          Views: <span id="views-count">Loading...</span><br>
           <span id="live-clock">Loading...</span>
         </div>
         <p style="margin-top: 16px;">I am PokiByte, currently 19 and in the best relationship ever 💙</p>
@@ -488,7 +487,7 @@
 
     async function loadDiscordSmall() {
       try {
-        const res = await fetch(`https://pokibyte.dev/api/discord/778079465694691329`);
+        const res = await fetch(`https://api.lanyard.rest/v1/users/778079465694691329`);
         const json = await res.json();
 
         if (!json.success) return;
@@ -544,23 +543,6 @@
 
     loadDiscordSmall();
     setInterval(loadDiscordSmall, 30000);
-
-    async function updateViews() {
-      try {
-        const response = await fetch("https://pokibyte.dev/api/tracking");
-        const data = await response.json();
-
-        if (data.success) {
-          document.getElementById("views-count").textContent = data.views.toLocaleString();
-        } else {
-          document.getElementById("views-count").textContent = "Error";
-        }
-      } catch (err) {
-        document.getElementById("views-count").textContent = "Offline";
-      }
-    }
-
-    updateViews();
 
     const overlay = document.getElementById("page-overlay");
     const iframe = document.getElementById("overlay-iframe");
