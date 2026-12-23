@@ -289,7 +289,8 @@
       <h1>Poki's Page!</h1>
       <div id="discord-card-small"> </div>
       <div class="bio-box">
-        <div class="views-counter">
+        <div class="views-counter" style="margin-top: 0;">Views: <span id="view-count">—</span></div>
+        <div class="views-counter" style="margin-top: 4px;">
           <span id="live-clock">Loading...</span>
         </div>
         <p style="margin-top: 16px;">I am PokiByte, currently 19 and in the best relationship ever 💙</p>
@@ -606,6 +607,14 @@
 
     setInterval(updateLiveClock, 1000);
     updateLiveClock();
+
+    const viewEndpoint = `https://api.pokibyte.dev/?page=${encodeURIComponent(location.pathname)}`;
+    fetch(viewEndpoint, { method: "POST" })
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById("view-count").textContent = data.views;
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
