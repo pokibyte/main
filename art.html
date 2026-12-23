@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <title>Poki's Art Room</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+    body, html { 
+      width: 100vw; 
+      height: 100vh; 
+      overflow: hidden; 
+      font-family: system-ui, -apple-system, sans-serif; 
+      background-color: #0b0c10; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .canvas-container {
+      position: relative;
+      background-color: #1a1a1a;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 30px rgba(0, 112, 243, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+      z-index: 2;
+    }
+
+    #canvas { 
+      display: block; 
+      width: 100%; 
+      height: 100%; 
+      cursor: crosshair; 
+      touch-action: none;
+    }
+    
+    .ui-layer {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      z-index: 10;
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      visibility: visible;
+    }
+
+    .ui-layer.hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateY(-10px);
+    }
+    
+    .controls {
+      pointer-events: auto;
+      background: rgba(30, 30, 30, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .tool-btn {
+      background: #2a2a2a;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn.active {
+      background: #0070f3;
+      border-color: #0070f3;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    input[type="color"] {
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      background: none;
+    }
+
+    .toggle-ui-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      pointer-events: auto;
+      background: rgba(30, 30, 30, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .toggle-ui-btn:hover {
+      background: rgba(50, 50, 50, 0.95);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: #181818;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    .modal h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #ff4d4d;
+    }
+
+    .modal p {
+      font-size: 0.95rem;
+      color: #cccccc;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #0070f3;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-btn:hover {
+      background: #0051a8;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="modal-overlay" id="warningModal">
+    <div class="modal">
+      <h2>⚠️ Warning</h2>
+      <p>This art room is <strong>completely unmoderated</strong>. Drawings are rendered publicly in real time. Please proceed at your own discretion.</p>
+      <button class="modal-btn" id="acceptWarningBtn">I Understand</button>
+    </div>
+  </div>
+
+  <button class="toggle-ui-btn" id="toggleUiBtn">Hide UI</button>
+
+  <div class="canvas-container" id="container">
+    <div class="ui-layer" id="uiLayer">
+      <div class="controls">
+        <a href="/" class="tool-btn">Home</a>
+        <button id="drawBtn" class="tool-btn active">Draw</button>
+        <button id="eraseBtn" class="tool-btn">Eraser</button>
+        <button id="undoBtn" class="tool-btn" disabled>Undo</button>
+        <button id="downloadBtn" class="tool-btn">Save</button>
+        <label for="colorPicker">Color:</label>
+        <input type="color" id="colorPicker" value="#ffffff">
+      </div>
+    </div>
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <script>
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    let bgWidth, bgHeight;
+    const bgParticles = [];
+    const bgCount = 100;
+    const pointer = { x: -1000, y: -1000, radius: 160 };
+
+    function initBg() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      bgParticles.length = 0;
+      for (let i = 0; i < bgCount; i++) {
+        bgParticles.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: (Math.random() - 0.5) * 1.2,
+          baseVx: (Math.random() - 0.5) * 0.8,
+          baseVy: (Math.random() - 0.5) * 0.8,
+          radius: Math.random() * 2 + 1.5
+        });
+      }
+    }
+
+    function updateBgPointer(e) {
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      } else {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      pointer.x = x;
+      pointer.y = y;
+    }
+
+    window.addEventListener("mousemove", updateBgPointer);
+    window.addEventListener("touchstart", updateBgPointer, { passive: true });
+    window.addEventListener("touchmove", updateBgPointer, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x += Math.cos(angle) * force * 5;
+          p.y += Math.sin(angle) * force * 5;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx += (p.baseVx - p.vx) * 0.02;
+        p.vy += (p.baseVy - p.vy) * 0.02;
+
+        if (p.x < 0) p.x = bgWidth;
+        if (p.x > bgWidth) p.x = 0;
+        if (p.y < 0) p.y = bgHeight;
+        if (p.y > bgHeight) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(0, 180, 255, 0.8)";
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const p2 = bgParticles[j];
+          const pdx = p.x - p2.x;
+          const pdy = p.y - p2.y;
+          const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+          if (pdist < 130) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            const alpha = (1 - pdist / 130) * 0.35;
+            bgCtx.strokeStyle = `rgba(0, 150, 255, ${alpha})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    initBg();
+    animateBg();
+
+    const warningModal = document.getElementById("warningModal");
+    const acceptWarningBtn = document.getElementById("acceptWarningBtn");
+    const toggleUiBtn = document.getElementById("toggleUiBtn");
+    const uiLayer = document.getElementById("uiLayer");
+    const container = document.getElementById("container");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const colorPicker = document.getElementById("colorPicker");
+    const drawBtn = document.getElementById("drawBtn");
+    const eraseBtn = document.getElementById("eraseBtn");
+    const undoBtn = document.getElementById("undoBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    const LOCKED_BRUSH_SIZE = 5;
+    let isEraser = false;
+    let myStrokeIds = [];
+    let isUiHidden = false;
+
+    toggleUiBtn.addEventListener("click", () => {
+      isUiHidden = !isUiHidden;
+      uiLayer.classList.toggle("hidden", isUiHidden);
+      toggleUiBtn.textContent = isUiHidden ? "Show UI" : "Hide UI";
+    });
+
+    drawBtn.addEventListener("click", () => {
+      isEraser = false;
+      drawBtn.classList.add("active");
+      eraseBtn.classList.remove("active");
+    });
+
+    eraseBtn.addEventListener("click", () => {
+      isEraser = true;
+      eraseBtn.classList.add("active");
+      drawBtn.classList.remove("active");
+    });
+
+    undoBtn.addEventListener("click", async () => {
+      if (myStrokeIds.length === 0) return;
+      const lastId = myStrokeIds.pop();
+      updateUndoState();
+      localPaths = localPaths.filter(p => p.id !== lastId);
+      redrawCanvas();
+
+      try {
+        await fetch("/api/art/undo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ strokeId: lastId })
+        });
+      } catch (e) {
+        console.error("Failed to undo path", e);
+      }
+    });
+
+    function updateUndoState() {
+      undoBtn.disabled = myStrokeIds.length === 0;
+    }
+
+    acceptWarningBtn.addEventListener("click", () => {
+      warningModal.style.display = "none";
+    });
+
+    const BASE_SIZE = 1080;
+
+    let isDrawing = false;
+    let currentPath = null;
+    let localPaths = [];
+
+    function resizeCanvas() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+
+      const size = Math.min(window.innerWidth * 0.96, window.innerHeight * 0.96);
+
+      container.style.width = size + "px";
+      container.style.height = size + "px";
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      
+      ctx.scale((size * dpr) / BASE_SIZE, (size * dpr) / BASE_SIZE);
+      redrawCanvas();
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawStroke(p) {
+      if (!p || !p.points || p.points.length < 2) return;
+      ctx.beginPath();
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.size;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.moveTo(p.points[0].x, p.points[0].y);
+      for (let i = 1; i < p.points.length; i++) {
+        ctx.lineTo(p.points[i].x, p.points[i].y);
+      }
+      ctx.stroke();
+    }
+
+    function redrawCanvas() {
+      ctx.clearRect(0, 0, BASE_SIZE, BASE_SIZE);
+      localPaths.forEach(p => drawStroke(p));
+      if (isDrawing && currentPath) {
+        drawStroke(currentPath);
+      }
+    }
+
+    downloadBtn.addEventListener("click", () => {
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = canvas.width;
+      tempCanvas.height = canvas.height;
+      const tempCtx = tempCanvas.getContext("2d");
+
+      tempCtx.fillStyle = "#1a1a1a";
+      tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+      tempCtx.drawImage(canvas, 0, 0);
+
+      const link = document.createElement("a");
+      link.download = "pokis-artroom.png";
+      link.href = tempCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    async function fetchArt() {
+      try {
+        const res = await fetch("/api/art");
+        const data = await res.json();
+        if (data.paths) {
+          localPaths = data.paths;
+          redrawCanvas();
+        }
+      } catch (e) {
+        console.error("Failed to fetch art", e);
+      }
+    }
+
+    async function savePath(pathData) {
+      try {
+        await fetch("/api/art", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path: pathData })
+        });
+      } catch (e) {
+        console.error("Failed to save path", e);
+      }
+    }
+
+    function getNormalizedCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      let clientX = e.clientX;
+      let clientY = e.clientY;
+
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      }
+
+      const canvasX = clientX - rect.left;
+      const canvasY = clientY - rect.top;
+
+      return {
+        x: (canvasX / rect.width) * BASE_SIZE,
+        y: (canvasY / rect.height) * BASE_SIZE
+      };
+    }
+
+    function startDrawing(e) {
+      if (e.touches && e.touches.length > 1) {
+        isDrawing = false;
+        return;
+      }
+      isDrawing = true;
+      const pos = getNormalizedCoordinates(e);
+      const id = Date.now().toString() + "_" + Math.random().toString(36).substring(2, 9);
+      currentPath = {
+        id: id,
+        color: isEraser ? "#1a1a1a" : colorPicker.value,
+        size: LOCKED_BRUSH_SIZE,
+        points: [pos]
+      };
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      if (e.touches && e.touches.length > 1) {
+        isDrawing = false;
+        return;
+      }
+      const point = getNormalizedCoordinates(e);
+      currentPath.points.push(point);
+
+      const pts = currentPath.points;
+      ctx.strokeStyle = currentPath.color;
+      ctx.lineWidth = currentPath.size;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(pts[pts.length - 2].x, pts[pts.length - 2].y);
+      ctx.lineTo(point.x, point.y);
+      ctx.stroke();
+    }
+
+    function stopDrawing() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (currentPath) {
+        localPaths.push(currentPath);
+        myStrokeIds.push(currentPath.id);
+        updateUndoState();
+        savePath(currentPath);
+        currentPath = null;
+      }
+    }
+
+    canvas.addEventListener("mousedown", startDrawing);
+    canvas.addEventListener("mousemove", draw);
+    canvas.addEventListener("mouseup", stopDrawing);
+    canvas.addEventListener("mouseleave", stopDrawing);
+
+    canvas.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        startDrawing(e);
+      }
+    }, { passive: true });
+
+    canvas.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 1) {
+        draw(e);
+      }
+    }, { passive: true });
+
+    canvas.addEventListener("touchend", stopDrawing);
+    canvas.addEventListener("touchcancel", stopDrawing);
+
+    resizeCanvas();
+    fetchArt();
+    setInterval(fetchArt, 3000);
+  </script>
+</body>
+</html>

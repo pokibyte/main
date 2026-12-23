@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokiByte - Socials</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      padding: 40px 30px;
+      background: rgba(20, 20, 25, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 112, 243, 0.15);
+      max-width: 500px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 30%, #0070f3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .link-tile {
+      background: rgba(15, 15, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .link-tile:hover {
+      background: rgba(0, 112, 243, 0.15);
+      border-color: rgba(0, 112, 243, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 112, 243, 0.2);
+    }
+
+    .link-tile img.icon,
+    .link-tile span.icon {
+      width: 18px;
+      height: 18px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    .warning-text {
+      color: #ff6b6b;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+      .link-tile[style*="grid-column"] {
+        grid-column: span 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas> 
+
+  <div class="content-container">
+    <p class="warning-text">Any socials missing in this list aren't mine!!!</p>
+
+    <div class="links-grid">
+      <a class="link-tile" target="_blank" rel="noopener" style="grid-column: span 2;" href="mailto:contact@pokibyte.dev"><span class="icon">📩</span> contact@pokibyte.dev</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://pokibyte.dev/discord.png"><span class="icon">🌐</span> Discord</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://t.me/pokibyte"><span class="icon">🌐</span> Telegram</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.youtube.com/@pokibyte"><span class="icon">🌐</span> YouTube</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.twitch.tv/pokibyte"><span class="icon">🌐</span> Twitch</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://kick.com/pokibyte"><span class="icon">🌐</span> Kick</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="http://instagram.com/pokibyte"><span class="icon">🌐</span> Instagram</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.threads.net/@pokibyte"><span class="icon">🌐</span> Threads</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.facebook.com/pokibyte"><span class="icon">🌐</span> Facebook</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.tiktok.com/@pokibyte"><span class="icon">🌐</span> TikTok</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://x.com/pokibyte"><span class="icon">🌐</span> X</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://bsky.app/profile/pokibyte.bsky.social"><span class="icon">🌐</span> BlueSky</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.snapchat.com/@pokibyte"><span class="icon">🌐</span> Snapchat</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.reddit.com/user/pokibyte"><span class="icon">🌐</span> Reddit</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://barq.app/@pokibyte"><span class="icon">🌐</span> BARQ!</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.paypal.com/paypalme/pokibyte"><span class="icon">🌐</span> PayPal</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.linkedin.com/in/triston-martinez-a38ba4379/"><span class="icon">🌐</span> LinkedIn</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://top.gg/user/778079465694691329"><span class="icon">🌐</span> Top.gg</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.wattpad.com/user/pokibyte"><span class="icon">🌐</span> Wattpad</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.xbox.com/en-US/play/user/pokibyte"><span class="icon">🌐</span> XBOX</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://steamcommunity.com/id/pokibyte"><span class="icon">🌐</span> Steam</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://store.epicgames.com/u/376637ea2a1d41f6b4058e0f00ef0ffc"><span class="icon">🌐</span> Epic Games</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.chess.com/member/pokibyte"><span class="icon">🌐</span> Chess</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.roblox.com/users/2431693790/profile"><span class="icon">🌐</span> Roblox</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.bandlab.com/pokibyte"><span class="icon">🌐</span> BandLab</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://open.spotify.com/user/triston77081"><span class="icon">🌐</span> Spotify</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://soundcloud.com/pokibyte"><span class="icon">🌐</span> SoundCloud</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://www.last.fm/user/pokibyte"><span class="icon">🌐</span> Last.fm</a>
+      <a class="link-tile" target="_blank" rel="noopener" href="https://github.com/pokibyte"><span class="icon">🌐</span> GitHub</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".link-tile").forEach(tile => {
+        const href = tile.getAttribute("href");
+        if (href && href.startsWith("http")) {
+          try {
+            const url = new URL(href);
+            const iconSpan = tile.querySelector(".icon");
+            if (iconSpan) {
+              const img = document.createElement("img");
+              img.className = "icon";
+              img.src = `https://www.google.com/s2/favicons?domain=${url.hostname}&sz=64`;
+              img.alt = "";
+              iconSpan.replaceWith(img);
+            }
+          } catch (e) {}
+        }
+      });
+    });
+
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    let bgWidth, bgHeight;
+    const bgParticles = [];
+    const bgCount = 90;
+    const pointer = { x: -1000, y: -1000, radius: 180 };
+
+    function initBg() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      bgParticles.length = 0;
+      for (let i = 0; i < bgCount; i++) {
+        bgParticles.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          vx: (Math.random() - 0.5) * 1,
+          vy: (Math.random() - 0.5) * 1,
+          baseVx: (Math.random() - 0.5) * 0.7,
+          baseVy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 2 + 1.2
+        });
+      }
+    }
+
+    function updateBgPointer(e) {
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      } else {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      pointer.x = x;
+      pointer.y = y;
+    }
+
+    window.addEventListener("mousemove", updateBgPointer);
+    window.addEventListener("touchstart", updateBgPointer, { passive: true });
+    window.addEventListener("touchmove", updateBgPointer, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    window.addEventListener("resize", () => {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+    });
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x += Math.cos(angle) * force * 4;
+          p.y += Math.sin(angle) * force * 4;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx += (p.baseVx - p.vx) * 0.02;
+        p.vy += (p.baseVy - p.vy) * 0.02;
+
+        if (p.x < 0) p.x = bgWidth;
+        if (p.x > bgWidth) p.x = 0;
+        if (p.y < 0) p.y = bgHeight;
+        if (p.y > bgHeight) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(0, 180, 255, 0.75)";
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const scriptP2 = bgParticles[j];
+          const pdx = p.x - scriptP2.x;
+          const pdy = p.y - scriptP2.y;
+          const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+          if (pdist < 120) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(scriptP2.x, scriptP2.y);
+            const alpha = (1 - pdist / 120) * 0.3;
+            bgCtx.strokeStyle = `rgba(0, 150, 255, ${alpha})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    initBg();
+    animateBg();
+  </script>
+</body>
+</html>

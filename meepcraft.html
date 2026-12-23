@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokiByte - Meepcraft</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    body, html {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 0;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      padding: 50px 40px;
+      background: rgba(20, 20, 25, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 112, 243, 0.15);
+      max-width: 900px;
+      width: 90%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, #0070f3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #a0a0ab;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .art-card {
+      background: rgba(10, 10, 15, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .art-card:hover {
+      border-color: rgba(0, 112, 243, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 112, 243, 0.15);
+    }
+
+    .art-title-box {
+      background: rgba(0, 112, 243, 0.1);
+      border-left: 3px solid #0070f3;
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .art-image-container {
+      width: 100%;
+      height: 260px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(5, 5, 10, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+
+    .art-image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .art-card:hover .art-image-container img {
+      transform: scale(1.03);
+    }
+
+    .contact-link {
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .mc-info {
+      background: rgba(0, 112, 243, 0.1);
+      border-left: 3px solid #0070f3;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: #a0a0ab;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="content-container">
+    
+    <h1>No Longer in Service</h1>
+    <p class="subtitle">An awesome server for friends on Java/Bedrock ^^</p>
+
+    <div class="mc-info">
+        <strong>🎮 24/7 Minecraft Server (Java &amp; Bedrock):</strong><br /> 
+        🌐 IP: <code>pokibyte.dev</code><br /> 
+        🚌 Bedrock Port: <code>19132</code><br /> 
+        🔖 Version: Usually the newest (auto-updated with ViaBackwards and ViaVersion)<br /> 
+        <em>The Meepcraft world will NEVER be removed, but there are other worlds in /worlds that will change throughout time.</em>
+      </div>
+    
+    <div class="art-grid">
+      <div class="art-card">
+        <div class="art-title-box">
+          Rules? Just use common sense, keep it fair for everyone.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Want to pair Java and Bedrock accounts together? You can connect your Java and Bedrock account together as one through https://link.geysermc.org/start
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Playing on Console? Download the app BedrockTogether on Google Play Store or Apple Store and input the IP and Port then press start. Be sure both your console and device are on the same network.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          To claim land (protect your area from thieves or griefers), make a golden shovel and click 2 corners of the area you wish to claim. You gradually gain more claim blocks as you play. Unsure who claimed a certain spot or if claimed? Use a stick and interact with the area.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Died? You get a paper to teleport to your death, but you must have an ender pearl to use it! If your chest is stuck in a land claim, hold your paper and punch the chest :)
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Want to save a location and teleport there instantly? Make a compass and lodestone, click the lodestone while holding the compass. Then interact to teleport! You must have a lodestone to let it bind.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          You can teleport to your friends via requests! Just use /tpa [user]
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          There is a working ATM machine at -2595, 71, 0 to deposit/withdraw your E$ (it uses emeralds)
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Want to avoid getting killed by other players? Do /ghost to disable PVP for yourself. You can disable ghost mode by repeating the command.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Do /worlds to check out the other worlds!
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          To allow some extra storage room while on the go, access your ender chest with /enderchest or /ec
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          You can get quick access shops with worlds that have economy by using /shop
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Want to have a crafting table on the go? Make a regular crafting table and do sneak+interact to open its crafting menu.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          If you make 2 of any type of doors and place them side by side, interacting with one will allow both to open/close. (This does not work for iron doors)
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          Crouch while holding or wearing a Mending item to repair it using your own XP. Every second, 1 XP is consumed to restore 2 durability. It repairs your held item, shield, or armor pieces one at a time and stops when you stop sneaking, run out of XP, or the item is fully repaired.
+        </div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-title-box">
+          There are powers in this game! In Meepcraft worlds you use /powers select a power for yourself :) The power will last until you leave a Meepcraft world or leave the game entirely.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Have an issue? Reach out via <a class="contact-link" href="mailto:contact@pokibyte.dev">contact@pokibyte.dev</a>!
+    </div>
+  </div>
+
+  <script>
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    let bgWidth, bgHeight;
+    const bgParticles = [];
+    const bgCount = 90;
+    const pointer = { x: -1000, y: -1000, radius: 180 };
+
+    function initBg() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      bgParticles.length = 0;
+      for (let i = 0; i < bgCount; i++) {
+        bgParticles.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          vx: (Math.random() - 0.5) * 1,
+          vy: (Math.random() - 0.5) * 1,
+          baseVx: (Math.random() - 0.5) * 0.7,
+          baseVy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 2 + 1.2
+        });
+      }
+    }
+
+    function updateBgPointer(e) {
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      } else {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      pointer.x = x;
+      pointer.y = y;
+    }
+
+    window.addEventListener("mousemove", updateBgPointer);
+    window.addEventListener("touchstart", updateBgPointer, { passive: true });
+    window.addEventListener("touchmove", updateBgPointer, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    window.addEventListener("resize", () => {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+    });
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x += Math.cos(angle) * force * 4;
+          p.y += Math.sin(angle) * force * 4;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx += (p.baseVx - p.vx) * 0.02;
+        p.vy += (p.baseVy - p.vy) * 0.02;
+
+        if (p.x < 0) p.x = bgWidth;
+        if (p.x > bgWidth) p.x = 0;
+        if (p.y < 0) p.y = bgHeight;
+        if (p.y > bgHeight) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(0, 180, 255, 0.75)";
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const p2 = bgParticles[j];
+          const pdx = p.x - p2.x;
+          const pdy = p.y - p2.y;
+          const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+          if (pdist < 120) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            const alpha = (1 - pdist / 120) * 0.3;
+            bgCtx.strokeStyle = `rgba(0, 150, 255, ${alpha})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    initBg();
+    animateBg();
+  </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteNexus - Privacy Policy</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    body, html {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 0;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      padding: 50px 40px;
+      background: rgba(20, 20, 25, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 112, 243, 0.15);
+      max-width: 800px;
+      width: 90%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, #0070f3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .effective-date {
+      font-size: 0.9rem;
+      color: #a0a0ab;
+      margin-bottom: 24px;
+    }
+
+    .intro-text {
+      font-size: 0.98rem;
+      color: #d1d1db;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: #00c6ff;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    p, li {
+      font-size: 0.92rem;
+      color: #d1d1db;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a.contact-link {
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      color: #a0a0ab;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="content-container">
+    
+    <h1>Discord API Service</h1>
+    <h3>Live Discord user data and presence endpoint documentation.</h3>
+    <li><strong>Server Information:</strong> GET pokibyte.dev/api/discord/userid</li>
+    <p>Pulls live, real-time Discord user details, custom statuses, user profile data, badges, activities, and Spotify presence directly via gateway caching without storing anything to persistent memory or disk storage. For this to work properly, the bot must share a mutual guild (server) with the searched user.</p>
+
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective Date: 26/12/2024</p>
+    
+    <p class="intro-text">
+      Welcome to ByteNexus! We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our bot, website, and related services to enable Discord server connections, Twitch integration, and more.
+      <br><br>
+      You can add ByteNexus to your server or account using the following link: 
+      <a class="contact-link" href="https://discord.com/oauth2/authorize?client_id=1393800583659393114" target="_blank" rel="noopener" style="font-weight: normal;">click here</a>
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We collect the following types of information to provide and improve our services:</p>
+    
+    <h3>1.1 Discord Data</h3>
+    <ul>
+      <li><strong>Server Information:</strong> Server ID, channel IDs, and optional message content for bot functionalities.</li>
+      <li><strong>User Data:</strong> User IDs, usernames, and roles for interaction tracking and personalised features.</li>
+      <li><strong>Permissions:</strong> Discord permission settings to ensure the bot operates as intended.</li>
+    </ul>
+
+    <h3>1.2 Twitch Data</h3>
+    <ul>
+      <li><strong>Chat Data:</strong> Twitch chat messages, metadata, and channel information during Twitch integration.</li>
+      <li><strong>Account Information:</strong> Your Twitch username and any associated integration data.</li>
+    </ul>
+
+    <h3>1.3 Website Data</h3>
+    <ul>
+      <li><strong>Contact Forms:</strong> Information you provide via contact forms, such as your email and message content.</li>
+      <li><strong>Cookies and Analytics:</strong> Website usage data through cookies to improve your browsing experience (Provided by Google).</li>
+    </ul>
+
+    <h3>1.4 Logs</h3>
+    <p>Logs of commands and system interactions for troubleshooting and improvement.</p>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use your data to:</p>
+    <ul>
+      <li>Enable communication between Discord servers and integrate Twitch chats with Discord channels.</li>
+      <li>Monitor and improve the bot’s performance and user experience.</li>
+      <li>Respond to user inquiries or support requests submitted.</li>
+    </ul>
+
+    <h2>3. Sharing Your Information</h2>
+    <p>We do not sell or share your information with third parties, except:</p>
+    <ul>
+      <li><strong>With Your Permission:</strong> For specific integrations or functionality you authorise.</li>
+      <li><strong>For Legal Reasons:</strong> If required to comply with laws or valid legal requests.</li>
+    </ul>
+
+    <h2>4. Data Security</h2>
+    <p>
+      We use standard security measures to protect your data. While we strive to ensure your data’s safety, no system is 100% secure. Use the bot and integrations at your discretion.
+    </p>
+
+    <h2>5. Media Content</h2>
+    <p>If you choose to send or share media (e.g., images, videos, or files) through ByteNexus, please note the following:</p>
+    <ul>
+      <li><strong>Public Visibility:</strong> Media sent through the bot may be visible to all users of ByteNexus across connected servers. Exercise caution when sharing content.</li>
+      <li><strong>Legal Compliance:</strong> Sharing illegal, harmful, or prohibited content is strictly forbidden. This includes but is not limited to: child exploitation material, violent or graphic content, copyright-infringing media, or other content violating local/international laws.</li>
+      <li><strong>Risks of Violation:</strong> Sharing such content can result in severe consequences, including reporting to appropriate authorities, permanent bans from using ByteNexus, and legal actions taken by relevant authorities.</li>
+      <li><strong>User Responsibility:</strong> By sharing media, you confirm that you hold all necessary rights and that the content complies with applicable laws and the terms of this Privacy Policy.</li>
+    </ul>
+
+    <h2>6. User Controls</h2>
+    <ul>
+      <li><strong>Opt-Out Options:</strong> Disable bot features or integrations through the bot’s settings or commands.</li>
+      <li><strong>Twitch Disconnect:</strong> Unlink your Twitch account at any time through the bot’s settings.</li>
+    </ul>
+
+    <h2>7. Cookies and Website Analytics</h2>
+    <p>Our website uses cookies to:</p>
+    <ul>
+      <li>Enhance user experience.</li>
+      <li>Analyse site usage through tools like Google Analytics.</li>
+    </ul>
+    <p>You can disable cookies through your browser settings.</p>
+
+    <h2>8. Third-Party Services</h2>
+    <p>ByteNexus integrates with services such as Discord and Twitch. Their privacy policies govern how they process your data:</p>
+    <ul>
+      <li><a class="contact-link" href="https://discord.com/privacy" target="_blank" rel="noopener">Discord Privacy Policy</a></li>
+      <li><a class="contact-link" href="https://www.twitch.tv/p/en/legal/privacy-notice/" target="_blank" rel="noopener">Twitch Privacy Policy</a></li>
+    </ul>
+
+    <h2>9. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this policy to reflect changes in our practices or legal requirements. Updates will be posted on our website with the revised effective date. Continued use of ByteNexus implies your acceptance of any updates.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>For questions or concerns, contact us via:</p>
+    <p><strong>Support Email:</strong> <a class="contact-link" href="mailto:contact@pokibyte.dev">contact@pokibyte.dev</a></p>
+
+    <div class="footer-note">
+      By using ByteNexus, you agree to this Privacy Policy and consent to the collection and use of your information as outlined above.
+    </div>
+  </div>
+
+  <script>
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    let bgWidth, bgHeight;
+    const bgParticles = [];
+    const bgCount = 90;
+    const pointer = { x: -1000, y: -1000, radius: 180 };
+
+    function initBg() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      bgParticles.length = 0;
+      for (let i = 0; i < bgCount; i++) {
+        bgParticles.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          vx: (Math.random() - 0.5) * 1,
+          vy: (Math.random() - 0.5) * 1,
+          baseVx: (Math.random() - 0.5) * 0.7,
+          baseVy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 2 + 1.2
+        });
+      }
+    }
+
+    function updateBgPointer(e) {
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      } else {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      pointer.x = x;
+      pointer.y = y;
+    }
+
+    window.addEventListener("mousemove", updateBgPointer);
+    window.addEventListener("touchstart", updateBgPointer, { passive: true });
+    window.addEventListener("touchmove", updateBgPointer, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    window.addEventListener("resize", () => {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+    });
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x += Math.cos(angle) * force * 4;
+          p.y += Math.sin(angle) * force * 4;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx += (p.baseVx - p.vx) * 0.02;
+        p.vy += (p.baseVy - p.vy) * 0.02;
+
+        if (p.x < 0) p.x = bgWidth;
+        if (p.x > bgWidth) p.x = 0;
+        if (p.y < 0) p.y = bgHeight;
+        if (p.y > bgHeight) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(0, 180, 255, 0.75)";
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const p2 = bgParticles[j];
+          const pdx = p.x - p2.x;
+          const pdy = p.y - p2.y;
+          const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+          if (pdist < 120) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            const alpha = (1 - pdist / 120) * 0.3;
+            bgCtx.strokeStyle = `rgba(0, 150, 255, ${alpha})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    initBg();
+    animateBg();
+  </script>
+</body>
+</html>

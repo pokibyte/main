@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokiByte - Main</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    #greenscreen-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 99999;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+    }
+
+    #greenscreen-canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .views-counter {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #a0a0ab;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 30px;
+      background: rgba(20, 20, 25, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 112, 243, 0.15);
+      max-width: 550px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, #0070f3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: #a0a0ab;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .bio-box {
+      text-align: left;
+      font-size: 0.92rem;
+      color: #d1d1db;
+      line-height: 1.6;
+      background: rgba(10, 10, 15, 0.5);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 24px;
+      width: 100%;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .bio-box p {
+      margin-bottom: 12px;
+    }
+
+    .bio-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .warning-text {
+      color: #ff6b6b;
+      font-weight: 600;
+    }
+
+    .contact-link {
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    #discord-card-small {
+      width: 160px;
+      height: 160px;
+      background: rgba(15, 15, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px;
+      color: white;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      margin: 0 auto 24px auto;
+      overflow: hidden;
+    }
+
+    #discord-card-small:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 112, 243, 0.4);
+      box-shadow: 0 8px 25px rgba(0, 112, 243, 0.2);
+    }
+
+    .discord-avatar-small {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      animation: pulse 2s infinite;
+      object-fit: cover;
+    }
+
+    .status-dot-small {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .activity-small {
+      margin-top: 4px;
+      font-size: 9px;
+      opacity: 0.85;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .mute-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000000;
+      background: rgba(20, 20, 25, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .mute-btn:hover {
+      background: rgba(30, 30, 40, 0.95);
+      border-color: rgba(0, 112, 243, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .link-tile {
+      background: rgba(15, 15, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .link-tile:hover {
+      background: rgba(0, 112, 243, 0.15);
+      border-color: rgba(0, 112, 243, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 112, 243, 0.2);
+    }
+
+    .link-tile span.icon {
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-screen" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#0b0c10; z-index:9999999; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer; transition: opacity 0.5s ease;">
+    <div style="text-align:center; padding:30px;">
+      <h1 style="font-size:2.5rem; margin-bottom:10px; background: linear-gradient(135deg, #ffffff 30%, #0070f3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Poki's Page</h1>
+      <p style="color:#a0a0ab; font-size:1.1rem; animation: pulse 2s infinite;">Click anywhere to enter</p>
+    </div>
+  </div>
+
+  <div id="page-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(11, 12, 16, 0.85); z-index:999999; backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); flex-direction:column; align-items:center; justify-content:center; padding:20px;">
+    <div style="position:relative; width:100%; max-width:900px; height:85vh; background:rgba(20,20,25,0.9); border:1px solid rgba(255,255,255,0.1); border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.8);">
+      <button id="close-overlay" class="mute-btn" style="position:absolute; top:15px; right:15px; z-index:10; font-size:0.85rem;">✕</button>
+      <iframe id="overlay-iframe" src="" style="width:100%; height:100%; border:none;"></iframe>
+    </div>
+  </div>
+
+  <canvas id="bgCanvas"></canvas> 
+  
+  <div id="greenscreen-overlay">
+    <canvas id="greenscreen-canvas"></canvas>
+    <video id="greenscreen-video" src="green.mp4" crossorigin="anonymous" playsinline style="display:none;"></video>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="/song.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="muteBtn" class="mute-btn">⏸️ Pause</button>
+
+  <div class="content-container">
+      <h1>Poki's Page!</h1>
+      <div id="discord-card-small"> </div>
+      <div class="bio-box">
+        <div class="views-counter">
+          Views: <span id="views-count">Loading...</span><br>
+          <span id="live-clock">Loading...</span>
+        </div>
+        <p style="margin-top: 16px;">I am PokiByte, currently 19 and in the best relationship ever 💙</p>
+        <p>I enjoy making things.. like anything at all. I will mostly be busy between 01:30-15:30. I don't show my face online so pleassee do not ask.</p>
+        <p class="warning-text">I am more likely to respond to emails than any social platform.</p>
+        
+        <div class="links-grid">
+          <a class="link-tile" href="https://pokibyte.dev/pets"><span class="icon">🐾</span> Pets</a>
+          <a class="link-tile" href="https://pokibyte.dev/friends-skills"><span class="icon">🎨</span> Friends' Art</a>
+          <a class="link-tile" href="https://pokibyte.dev/bytenexus"><span class="icon">🤖</span> ByteNexus</a>
+          <a class="link-tile" href="https://pokibyte.dev/art"><span class="icon">🖌️</span> Artroom</a>
+          <a class="link-tile" href="https://pokibyte.dev/socials"><span class="icon">🔔</span> Socials</a>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    const audio = document.getElementById("bgMusic");
+    const gsVideo = document.getElementById("greenscreen-video");
+    const muteBtn = document.getElementById("muteBtn");
+    const splashScreen = document.getElementById("splash-screen");
+    
+    audio.volume = 0.5;
+
+    muteBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        muteBtn.textContent = "⏸️ Pause";
+      } else {
+        audio.pause();
+        muteBtn.textContent = "▶️ Play";
+      }
+    });
+
+    splashScreen.addEventListener("click", () => {
+      audio.play().catch(() => {});
+      gsVideo.play().catch(() => {});
+      splashScreen.style.opacity = "0";
+      setTimeout(() => {
+        splashScreen.style.display = "none";
+      }, 500);
+    });
+
+    const gsCanvas = document.getElementById("greenscreen-canvas");
+    const gsCtx = gsCanvas.getContext("2d", { willReadFrequently: true });
+    const gsOverlay = document.getElementById("greenscreen-overlay");
+
+    function resizeGsCanvas() {
+      gsCanvas.width = window.innerWidth;
+      gsCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeGsCanvas);
+    resizeGsCanvas();
+
+    function processGreenScreen() {
+      if (gsVideo.paused || gsVideo.ended) {
+        return;
+      }
+
+      gsCtx.drawImage(gsVideo, 0, 0, gsCanvas.width, gsCanvas.height);
+      const frame = gsCtx.getImageData(0, 0, gsCanvas.width, gsCanvas.height);
+      const l = frame.data.length;
+
+      for (let i = 0; i < l; i += 4) {
+        let r = frame.data[i];
+        let g = frame.data[i + 1];
+        let b = frame.data[i + 2];
+
+        if (g > 90 && g > r * 1.2 && g > b * 1.2) {
+          frame.data[i + 3] = 0;
+        }
+      }
+
+      gsCtx.putImageData(frame, 0, 0);
+      requestAnimationFrame(processGreenScreen);
+    }
+
+    gsVideo.addEventListener("play", () => {
+      requestAnimationFrame(processGreenScreen);
+    });
+
+    gsVideo.addEventListener("ended", () => {
+      gsOverlay.style.display = "none";
+    });
+
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    let bgWidth, bgHeight;
+    const bgParticles = [];
+    const bgCount = 90;
+    const pointer = { x: -1000, y: -1000, radius: 180 };
+
+    function initBg() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+      bgParticles.length = 0;
+      for (let i = 0; i < bgCount; i++) {
+        bgParticles.push({
+          x: Math.random() * bgWidth,
+          y: Math.random() * bgHeight,
+          vx: (Math.random() - 0.5) * 1,
+          vy: (Math.random() - 0.5) * 1,
+          baseVx: (Math.random() - 0.5) * 0.7,
+          baseVy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 2 + 1.2
+        });
+      }
+    }
+
+    function updateBgPointer(e) {
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      } else {
+        x = e.clientX;
+        y = e.clientY;
+      }
+      pointer.x = x;
+      pointer.y = y;
+    }
+
+    window.addEventListener("mousemove", updateBgPointer);
+    window.addEventListener("touchstart", updateBgPointer, { passive: true });
+    window.addEventListener("touchmove", updateBgPointer, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+      pointer.x = -1000;
+      pointer.y = -1000;
+    });
+
+    window.addEventListener("resize", () => {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+    });
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          const angle = Math.atan2(dy, dx);
+          p.x += Math.cos(angle) * force * 4;
+          p.y += Math.sin(angle) * force * 4;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx += (p.baseVx - p.vx) * 0.02;
+        p.vy += (p.baseVy - p.vy) * 0.02;
+
+        if (p.x < 0) p.x = bgWidth;
+        if (p.x > bgWidth) p.x = 0;
+        if (p.y < 0) p.y = bgHeight;
+        if (p.y > bgHeight) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(0, 180, 255, 0.75)";
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const p2 = bgParticles[j];
+          const pdx = p.x - p2.x;
+          const pdy = p.y - p2.y;
+          const pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+
+          if (pdist < 120) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            const alpha = (1 - pdist / 120) * 0.3;
+            bgCtx.strokeStyle = `rgba(0, 150, 255, ${alpha})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    initBg();
+    animateBg();
+
+    async function loadDiscordSmall() {
+      try {
+        const res = await fetch(`https://pokibyte.dev/api/discord/778079465694691329`);
+        const json = await res.json();
+
+        if (!json.success) return;
+
+        const data = json.data;
+        const user = data.discord_user;
+
+        const avatar = user.avatar
+          ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`
+          : `https://cdn.discordapp.com/embed/avatars/0.png`;
+
+        const customActivity = data.activities ? data.activities.find(a => a.type === 4) : null;
+        const statusText = customActivity ? (customActivity.state || "") : data.discord_status;
+
+        const statusColor = {
+          online: "#43b581",
+          idle: "#faa61a",
+          dnd: "#f04747",
+          offline: "#747f8d"
+        }[data.discord_status] || "#747f8d";
+
+        let activityHTML = "";
+
+        const game = data.activities ? data.activities.find(a => a.type === 0) : null;
+        if (game) {
+          activityHTML += `🎮 ${game.name}<br>`;
+        }
+
+        const musicActivity = data.activities ? data.activities.find(a => a.type === 2) : null;
+        if (data.listening_to_spotify && data.spotify) {
+          activityHTML += `🎵 ${data.spotify.song}<br>${data.spotify.artist}`;
+        } else if (musicActivity) {
+          const song = musicActivity.details || musicActivity.name;
+          const artist = musicActivity.state ? ` - ${musicActivity.state}` : "";
+          activityHTML += `🎵 ${song}${artist}`;
+        }
+
+        document.getElementById("discord-card-small").innerHTML = `
+          <img class="discord-avatar-small" src="${avatar}" alt="Avatar">
+          <div>
+            <strong style="font-size:11px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px;">${user.global_name || user.username}</strong>
+            <div>
+              <span class="status-dot-small" style="background:${statusColor}"></span>
+              <span style="font-size:9px; opacity:0.8;">${statusText || ""}</span>
+            </div>
+          </div>
+          <div class="activity-small">${activityHTML}</div>
+        `;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    loadDiscordSmall();
+    setInterval(loadDiscordSmall, 30000);
+
+    async function updateViews() {
+      try {
+        const response = await fetch("https://pokibyte.dev/api/tracking");
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById("views-count").textContent = data.views.toLocaleString();
+        } else {
+          document.getElementById("views-count").textContent = "Error";
+        }
+      } catch (err) {
+        document.getElementById("views-count").textContent = "Offline";
+      }
+    }
+
+    updateViews();
+
+    const overlay = document.getElementById("page-overlay");
+    const iframe = document.getElementById("overlay-iframe");
+    const closeBtn = document.getElementById("close-overlay");
+
+    const excludedLinks = [
+      "mailto:",
+      "https://shop.pokibyte.dev",
+      "https://pokibyte.dev/art"
+    ];
+
+    document.querySelectorAll(".link-tile").forEach(tile => {
+      const href = tile.getAttribute("href");
+      const isExcluded = excludedLinks.some(link => href && href.includes(link));
+
+      if (href && !isExcluded) {
+        tile.addEventListener("click", (e) => {
+          e.preventDefault();
+          iframe.src = href;
+          overlay.style.display = "flex";
+        });
+      }
+    });
+
+    function closeOverlay() {
+      overlay.style.display = "none";
+      iframe.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeOverlay);
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeOverlay();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOverlay();
+    });
+
+    function updateLiveClock() {
+      const clockEl = document.getElementById("live-clock");
+      if (!clockEl) return;
+
+      const now = new Date();
+      
+      const options = {
+        timeZone: 'America/Los_Angeles',
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+
+      const timeString = now.toLocaleString('en-US', options);
+
+      clockEl.innerHTML = `${timeString} <span style="font-size: 0.75rem; opacity: 0.7;">(PST/PDT)</span>`;
+    }
+
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+  </script>
+</body>
+</html>
